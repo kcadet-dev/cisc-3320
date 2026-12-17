@@ -32,3 +32,58 @@ def read_workload(filename):
 
 def arrival_order(process):
     return process.arrival_time
+
+
+def run_process(process, time, duration, timeline):
+    if process.start_time is None:
+        process.start_time = time
+    timeline.append((process.pid, time, time + duration))
+    process.remaining_time -= duration
+    if process.remaining_time == 0:
+        process.completion_time = time + duration
+    return time + duration
+
+
+def nonpreemptive_schedule(processes, policy):
+    pending = sorted(processes, key=arrival_order)
+    time = 0
+    timeline = []
+
+    while pending:
+        ready = []
+        for process in pending:
+            if process.arrival_time <= time:
+                ready.append(process)
+        if not ready:
+            time = pending[0].arrival_time
+            continue
+
+        process = ready[0]
+
+        time = run_process(process, time, process.remaining_time, timeline)
+        pending.remove(process)
+    return timeline
+
+
+def fcfs_schedule(processes, quantum=None):
+    return nonpreemptive_schedule(processes, 'fcfs')
+
+
+def metrics(process):
+    turnaround = process.completion_time - process.arrival_time
+    waiting = turnaround - process.burst_time
+    response = process.start_time - process.arrival_time
+    return waiting, turnaround, response
+
+
+def averages(processes):
+    total_waiting = 0
+    total_turnaround = 0
+    total_response = 0
+    for process in processes:
+        waiting, turnaround, response = metrics(process)
+        total_waiting += waiting
+        total_turnaround += turnaround
+        total_response += response
+    count = len(processes)
+    return total_waiting / count, total_turnaround / count, total_response / count
