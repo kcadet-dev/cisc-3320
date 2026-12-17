@@ -160,3 +160,108 @@ class FileSystem:
             self.write_inode(parent, kind, size, blocks)
             start = block * BLOCK_SIZE
         struct.pack_into('<28sI', self.disk, start, name.encode('utf-8'), inode)
+
+    def free_count(self):
+        count = 0
+        for block in range(DATA_START, NUM_BLOCKS):
+            if not self.get_bit(2, block):
+                count += 1
+        return count
+
+    def check_space(self, parent, new_inode, blocks_needed, reusable=0):
+        if new_inode:
+            available = False
+            for i in range(NUM_INODES):
+                if not self.get_bit(1, i):
+                    available = True
+                    break
+            if not available:
+                raise ValueError('no free inodes')
+            if self.free_slot(parent) is None:
+                if len(self.data_blocks(parent)) == 10:
+                    raise ValueError('directory full')
+                blocks_needed += 1
+        if blocks_needed > self.free_count() + reusable:
+            raise ValueError('disk full')
+
+    def mkdir(self, path):
+        parent, name, entry = self.parent_entry(path)
+        if entry is not None:
+            raise ValueError('exists')
+        self.check_space(parent, True, 1)
+        inode = self.allocate_inode()
+        block = self.allocate_block()
+        self.write_inode(inode, 2, 0, [block])
+        self.add_entry(parent, name, inode)
+
+    def write(self, path, data):
+        if isinstance(data, str):
+            data = data.encode('utf-8')
+        if len(data) > MAX_FILE_SIZE:
+            raise ValueError('file too large')
+        parent, name, entry = self.parent_entry(path)
+        count = (len(data) + BLOCK_SIZE - 1) // BLOCK_SIZE
+        needed = count + (1 if count > 10 else 0)
+        reusable = 0
+        if entry is not None:
+            inode = entry[0]
+            if self.read_inode(inode)[0] != 1:
+                raise ValueError('not a file')
+            reusable = len(self.data_blocks(inode))
+            if self.read_inode(inode)[3] != 0:
+                reusable += 1
+        self.check_space(parent, entry is None, needed, reusable)
+
+        if entry is None:
+            inode = self.allocate_inode()
+        else:
+            self.release_blocks(inode)
+
+        blocks = []
+        for i in range(count):
+            block = self.allocate_block()
+            blocks.append(block)
+            start = block * BLOCK_SIZE
+            chunk = data[i * BLOCK_SIZE:(i + 1) * BLOCK_SIZE]
+            self.disk[start:start + len(chunk)] = chunk
+
+        indirect = 0
+        if count > 10:
+            indirect = self.allocate_block()
+            pointers = blocks[10:] + [0] * (64 - len(blocks[10:]))
+            struct.pack_into('<64I', self.disk, indirect * BLOCK_SIZE, *pointers)
+        self.write_inode(inode, 1, len(data), blocks[:10], indirect)
+        if entry is None:
+            self.add_entry(parent, name, inode)
+
+    def cat(self, path):
+        inode = self.lookup(path)
+        kind, size, direct, indirect = self.read_inode(inode)
+        if kind != 1:
+            raise ValueError('not a file')
+        data = bytearray()
+        for block in self.data_blocks(inode):
+            start = block * BLOCK_SIZE
+            data.extend(self.disk[start:start + BLOCK_SIZE])
+        return bytes(data[:size])
+
+    def ls(self, path):
+        result = []
+        for name, inode, start in self.entries(self.lookup(path)):
+            kind, size, direct, indirect = self.read_inode(inode)
+            if kind == 2:
+                name += '/'
+            result.append((name, size))
+        return result
+
+    def rm(self, path):
+        parent, name, entry = self.parent_entry(path)
+        if entry is None:
+            raise ValueError('not found')
+        inode, start = entry
+        if self.read_inode(inode)[0] == 2 and self.entries(inode):
+            raise ValueError('directory not empty')
+        self.release_blocks(inode)
+        self.set_bit(1, inode, False)
+        self.write_inode(inode, 0, 0, [])
+        self.disk[start:start + 32] = bytes(32)
