@@ -59,6 +59,9 @@ def nonpreemptive_schedule(processes, policy):
             continue
 
         process = ready[0]
+        for other in ready:
+            if policy == 'sjf' and other.burst_time < process.burst_time:
+                process = other
 
         time = run_process(process, time, process.remaining_time, timeline)
         pending.remove(process)
@@ -87,3 +90,7 @@ def averages(processes):
         total_response += response
     count = len(processes)
     return total_waiting / count, total_turnaround / count, total_response / count
+
+
+def sjf_schedule(processes, quantum=None):
+    return nonpreemptive_schedule(processes, 'sjf')
