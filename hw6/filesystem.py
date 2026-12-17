@@ -319,3 +319,64 @@ class FileSystem:
         except (ValueError, struct.error):
             self.disk = old_disk
             raise ValueError('inconsistent disk image')
+
+
+def main():
+    fs = FileSystem()
+    filename = sys.argv[1] if len(sys.argv) > 1 else 'disk.img'
+    if os.path.exists(filename):
+        try:
+            fs.load(filename)
+        except (OSError, ValueError) as error:
+            print('error:', error)
+            return
+
+    while True:
+        try:
+            command = input('fs> ').strip()
+            if not command:
+                continue
+            args = command.split(maxsplit=2)
+            if args[0] == 'exit':
+                fs.save(filename)
+                break
+            elif args[0] == 'mkdir':
+                fs.mkdir(args[1])
+            elif args[0] == 'write':
+                fs.write(args[1], args[2] if len(args) == 3 else '')
+            elif args[0] == 'cat':
+                print(fs.cat(args[1]).decode('utf-8', errors='replace'))
+            elif args[0] == 'ls':
+                for name, size in fs.ls(args[1]):
+                    print(f'{name:<20} {size}')
+            elif args[0] == 'rm':
+                fs.rm(args[1])
+            elif args[0] == 'stat':
+                inode, kind, size, blocks, indirect = fs.stat(args[1])
+                print(f'inode {inode}  {kind}  size {size}  blocks {blocks}')
+                if indirect:
+                    print(f'indirect block: {indirect}, total blocks: {len(blocks) + 1}')
+            elif args[0] == 'fsstat':
+                inodes, blocks, files, dirs = fs.fsstat()
+                print(f'inodes {inodes}/64 used, {64-inodes} free   data blocks {blocks}/237 used, {237-blocks} free   files {files}  dirs {dirs}')
+            elif args[0] == 'save':
+                fs.save(args[1] if len(args) > 1 else filename)
+            elif args[0] == 'load':
+                fs.load(args[1] if len(args) > 1 else filename)
+            elif args[0] == 'mkfs':
+                fs.mkfs()
+            elif args[0] == 'check':
+                print('consistent' if fs.check() else 'inconsistent')
+            else:
+                print('unknown command')
+        except EOFError:
+            fs.save(filename)
+            break
+        except IndexError:
+            print('error: missing argument')
+        except (ValueError, OSError) as error:
+            print('error:', error)
+
+
+if __name__ == '__main__':
+    main()
