@@ -186,3 +186,68 @@ def mlfq_schedule(processes, quantum=None):
             action = 'Interrupted by higher-priority arrival'
         process.queue_events.append((start, process.pid, level, action))
     return timeline
+
+
+def print_results(processes, timeline, algorithm):
+    if algorithm == 'mlfq':
+        print(f'{"Time":<8}{"PID":<8}{"Queue":<8}Action')
+        events = []
+        for process in processes:
+            for event in process.queue_events:
+                events.append(event)
+        events.sort()
+        for time, pid, level, action in events:
+            print(f'{time:<8}{pid:<8}{"Q" + str(level):<8}{action}')
+        print()
+    print(f'{"PID":<8}{"Arrival":<9}{"Burst":<8}{"Priority":<10}{"Start":<8}{"Completion":<13}{"Waiting":<10}{"Turnaround":<13}Response')
+    for process in processes:
+        waiting, turnaround, response = metrics(process)
+        print(f'{process.pid:<8}{process.arrival_time:<9}{process.burst_time:<8}{process.priority:<10}{process.start_time:<8}{process.completion_time:<13}{waiting:<10}{turnaround:<13}{response}')
+    print('Timeline:', end='')
+    for pid, start, end in timeline:
+        print(f' {pid}({start}-{end})', end='')
+    print()
+    waiting, turnaround, response = averages(processes)
+    print(f'Average Waiting Time:    {waiting:.2f}')
+    print(f'Average Turnaround Time: {turnaround:.2f}')
+    print(f'Average Response Time:   {response:.2f}')
+
+
+def main():
+    algorithms = {
+        'fcfs': ('FCFS', fcfs_schedule),
+        'sjf': ('SJF', sjf_schedule),
+        'rr': ('Round Robin', round_robin_schedule),
+        'priority': ('Priority', priority_schedule),
+        'mlfq': ('MLFQ', mlfq_schedule)
+    }
+    parser = argparse.ArgumentParser(description='CPU scheduling simulator')
+    parser.add_argument('--workload', required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--algo', choices=algorithms)
+    mode.add_argument('--compare', action='store_true')
+    parser.add_argument('--quantum', type=int, default=4)
+    args = parser.parse_args()
+    if args.quantum <= 0:
+        parser.error('Quantum must be positive')
+    try:
+        read_workload(args.workload)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+
+    if args.compare:
+        print(f'{"Algorithm":<16}{"Avg Waiting":<15}{"Avg Turnaround":<17}Avg Response')
+        for name, schedule in algorithms.values():
+            processes = read_workload(args.workload)
+            schedule(processes, args.quantum)
+            waiting, turnaround, response = averages(processes)
+            print(f'{name:<16}{waiting:<15.2f}{turnaround:<17.2f}{response:.2f}')
+    else:
+        processes = read_workload(args.workload)
+        name, schedule = algorithms[args.algo]
+        timeline = schedule(processes, args.quantum)
+        print_results(processes, timeline, args.algo)
+
+
+if __name__ == '__main__':
+    main()
