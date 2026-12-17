@@ -1,0 +1,40 @@
+=== Initial run ===
+fs> inodes 1/64 used, 63 free   data blocks 1/237 used, 236 free   files 0  dirs 1
+fs> fs> fs> a.txt                5
+fs> hello
+fs> inode 2  file  size 5  blocks [21]
+fs> inodes 3/64 used, 61 free   data blocks 3/237 used, 234 free   files 1  dirs 2
+fs> consistent
+fs> 
+=== After restart ===
+fs> hello
+fs> inodes 3/64 used, 61 free   data blocks 3/237 used, 234 free   files 1  dirs 2
+fs> consistent
+fs> 
+=== Lecture example ===
+fs> fs> fs> fs> inode 3  file  size 600  blocks [22, 23, 24]
+fs> inodes 4/64 used, 60 free   data blocks 6/237 used, 231 free   files 2  dirs 2
+fs> fs> fs> inode 2  file  size 3000  blocks [21, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+indirect block: 36, total blocks: 13
+fs> inodes 4/64 used, 60 free   data blocks 18/237 used, 219 free   files 2  dirs 2
+fs> consistent
+fs> 
+=== File size boundaries ===
+256 bytes: 1 blocks, consistent
+257 bytes: 2 blocks, consistent
+2560 bytes: 10 blocks, consistent
+2561 bytes: 12 blocks, consistent
+18944 bytes: 75 blocks, consistent
+18945 bytes: file too large
+
+=== Error handling ===
+exists - disk unchanged
+not found - disk unchanged
+not a directory - disk unchanged
+directory not empty - disk unchanged
+file too large - disk unchanged
+no free inodes - disk unchanged
+disk full - disk unchanged
+Directory growth passed
+Block and inode reuse passed
+Disk space recovery passed
