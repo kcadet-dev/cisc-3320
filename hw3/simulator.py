@@ -62,6 +62,9 @@ def nonpreemptive_schedule(processes, policy):
         for other in ready:
             if policy == 'sjf' and other.burst_time < process.burst_time:
                 process = other
+            elif policy == 'priority':
+                if effective_priority(other, time) < effective_priority(process, time):
+                    process = other
 
         time = run_process(process, time, process.remaining_time, timeline)
         pending.remove(process)
@@ -117,3 +120,11 @@ def round_robin_schedule(processes, quantum=None):
         if process.remaining_time > 0:
             ready.append(process)
     return timeline
+
+
+def effective_priority(process, time):
+    return process.priority - (time - process.arrival_time) // 5
+
+
+def priority_schedule(processes, quantum=None):
+    return nonpreemptive_schedule(processes, 'priority')
