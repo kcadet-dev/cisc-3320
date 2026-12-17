@@ -1,0 +1,10 @@
+Threading was slightly faster for the IO workload, taking
+0.1176 seconds compared to 0.1277 for multiprocessing.
+But multiprocessing was much  faster for the
+CPU workload, taking 0.2261 seconds compared to 0.3972
+for threading. This is because the GIL limits threads from
+executing Python code in parallel, while separate processes
+can use multiple CPU cores. Threading seems to make more sense for IO
+tasks since creating separate processes takes extra time
+without that much of a performance bump. Both threading and muliti
+consumed all items and shut down with an empty buffer.

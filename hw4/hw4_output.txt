@@ -1,0 +1,49 @@
+testing:
+[consumer 1] consumed (1, 0), buffer size: 0
+[producer 1] produced (1, 0), buffer size: 1
+[producer 1] produced (1, 1), buffer size: 1
+[producer 1] produced (1, 2), buffer size: 2
+[consumer 2] consumed (1, 1), buffer size: 1
+[producer 2] produced (2, 0), buffer size: 2
+[producer 2] buffer full - waiting
+[consumer 1] consumed (1, 2), buffer size: 1
+[producer 2] resumed
+[producer 2] produced (2, 1), buffer size: 2
+[producer 2] buffer full - waiting
+[consumer 2] consumed (2, 0), buffer size: 1
+[producer 2] resumed
+[producer 2] produced (2, 2), buffer size: 2
+[consumer 1] consumed (2, 1), buffer size: 1
+[consumer 1] consumed (2, 2), buffer size: 1
+[consumer 2] received stop signal - exiting
+[consumer 1] received stop signal - exiting
+threading, io: 6 items consumed, all workers finished, 0 items left, 0.0528 seconds
+[producer 2] produced (2, 0), buffer size: 1
+[producer 2] produced (2, 1), buffer size: 2
+[producer 2] buffer full - waiting
+[producer 1] buffer full - waiting
+[consumer 1] consumed (2, 0), buffer size: 1
+[consumer 2] consumed (2, 1), buffer size: 0
+[producer 2] resumed
+[producer 2] produced (2, 2), buffer size: 1
+[producer 1] resumed
+[producer 1] produced (1, 0), buffer size: 2
+[producer 1] buffer full - waiting
+[consumer 1] consumed (2, 2), buffer size: 1
+[producer 1] resumed
+[producer 1] produced (1, 1), buffer size: 2
+[producer 1] buffer full - waiting
+[consumer 2] consumed (1, 0), buffer size: 1
+[producer 1] resumed
+[producer 1] produced (1, 2), buffer size: 2
+[consumer 1] consumed (1, 1), buffer size: 1
+[consumer 2] consumed (1, 2), buffer size: 0
+[consumer 1] received stop signal - exiting
+[consumer 2] received stop signal - exiting
+multiprocessing, io: 6 items consumed, all workers finished, 0 items left, 0.0999 seconds
+
+Comparison:
+threading, io: 30 items consumed, all workers finished, 0 items left, 0.1176 seconds
+multiprocessing, io: 30 items consumed, all workers finished, 0 items left, 0.1277 seconds
+threading, cpu: 30 items consumed, all workers finished, 0 items left, 0.3972 seconds
+multiprocessing, cpu: 30 items consumed, all workers finished, 0 items left, 0.2261 seconds
