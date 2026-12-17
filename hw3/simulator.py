@@ -94,3 +94,26 @@ def averages(processes):
 
 def sjf_schedule(processes, quantum=None):
     return nonpreemptive_schedule(processes, 'sjf')
+
+
+def round_robin_schedule(processes, quantum=None):
+    if quantum is None:
+        quantum = 4
+    pending = sorted(processes, key=arrival_order)
+    ready = []
+    timeline = []
+    time = 0
+
+    while pending or ready:
+        if not ready and pending and pending[0].arrival_time > time:
+            time = pending[0].arrival_time
+        while pending and pending[0].arrival_time <= time:
+            ready.append(pending.pop(0))
+
+        process = ready.pop(0)
+        time = run_process(process, time, min(quantum, process.remaining_time), timeline)
+        while pending and pending[0].arrival_time <= time:
+            ready.append(pending.pop(0))
+        if process.remaining_time > 0:
+            ready.append(process)
+    return timeline
