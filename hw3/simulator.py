@@ -128,3 +128,61 @@ def effective_priority(process, time):
 
 def priority_schedule(processes, quantum=None):
     return nonpreemptive_schedule(processes, 'priority')
+
+
+def mlfq_schedule(processes, quantum=None):
+    if quantum is None:
+        quantum = 4
+    quanta = [quantum, quantum * 2, quantum * 4]
+    queues = [[], [], []]
+    pending = sorted(processes, key=arrival_order)
+    used = {}
+    for process in processes:
+        used[process.pid] = 0
+    timeline = []
+    time = 0
+    next_boost = 50
+
+    while pending or queues[0] or queues[1] or queues[2]:
+        if not queues[0] and not queues[1] and not queues[2] and pending and pending[0].arrival_time > time:
+            time = pending[0].arrival_time
+            next_boost = (time // 50 + 1) * 50
+
+        while pending and pending[0].arrival_time <= time:
+            queues[0].append(pending.pop(0))
+
+        if time == next_boost:
+            for level in (1, 2):
+                while queues[level]:
+                    queues[0].append(queues[level].pop(0))
+            for process in queues[0]:
+                used[process.pid] = 0
+            next_boost += 50
+
+        for level in range(3):
+            if queues[level]:
+                break
+        process = queues[level].pop(0)
+        start = time
+        duration = min(process.remaining_time, quanta[level] - used[process.pid], next_boost - time)
+     
+        if level > 0 and pending:
+            duration = min(duration, pending[0].arrival_time - time)
+        time = run_process(process, time, duration, timeline)
+        used[process.pid] += duration
+
+        if process.remaining_time == 0:
+            action = f'Finishes at t={time}'
+        elif time == next_boost:
+            queues[level].insert(0, process)
+            action = 'Priority boost to Q0'
+        elif used[process.pid] == quanta[level]:
+            new_level = min(level + 1, 2)
+            used[process.pid] = 0
+            queues[new_level].append(process)
+            action = f'Full quantum; moves to Q{new_level}'
+        else:
+            queues[level].insert(0, process)
+            action = 'Interrupted by higher-priority arrival'
+        process.queue_events.append((start, process.pid, level, action))
+    return timeline
