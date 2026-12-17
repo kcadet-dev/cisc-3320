@@ -1,0 +1,61 @@
+=== first ===
+alloc> policy: first-fit
+alloc> A: 200 bytes at [0-200)
+alloc> B: 300 bytes at [200-500)
+alloc> C: 150 bytes at [500-650)
+alloc> D: 100 bytes at [650-750)
+alloc> B freed
+alloc> D freed
+alloc> E: 280 bytes at [200-480)
+alloc> F: 100 bytes at [650-750)
+alloc> Error: Out of memory
+alloc> pool 1000   used 730   free 270   holes 2
+largest hole 250   fragmentation 7.4%
+free list: [480-500) [750-1000) 
+alloc> [0-200) 200 bytes A
+[200-480) 280 bytes E
+[480-500) 20 bytes FREE
+[500-650) 150 bytes C
+[650-750) 100 bytes F
+[750-1000) 250 bytes FREE
+alloc> === best ===
+alloc> policy: best-fit
+alloc> A: 200 bytes at [0-200)
+alloc> B: 300 bytes at [200-500)
+alloc> C: 150 bytes at [500-650)
+alloc> D: 100 bytes at [650-750)
+alloc> B freed
+alloc> D freed
+alloc> E: 280 bytes at [200-480)
+alloc> F: 100 bytes at [650-750)
+alloc> Error: Out of memory
+alloc> pool 1000   used 730   free 270   holes 2
+largest hole 250   fragmentation 7.4%
+free list: [480-500) [750-1000) 
+alloc> [0-200) 200 bytes A
+[200-480) 280 bytes E
+[480-500) 20 bytes FREE
+[500-650) 150 bytes C
+[650-750) 100 bytes F
+[750-1000) 250 bytes FREE
+alloc> === worst ===
+alloc> policy: worst-fit
+alloc> A: 200 bytes at [0-200)
+alloc> B: 300 bytes at [200-500)
+alloc> C: 150 bytes at [500-650)
+alloc> D: 100 bytes at [650-750)
+alloc> B freed
+alloc> D freed
+alloc> E: 280 bytes at [650-930)
+alloc> F: 100 bytes at [200-300)
+alloc> Error: Out of memory
+alloc> pool 1000   used 730   free 270   holes 2
+largest hole 200   fragmentation 25.9%
+free list: [300-500) [930-1000) 
+alloc> [0-200) 200 bytes A
+[200-300) 100 bytes F
+[300-500) 200 bytes FREE
+[500-650) 150 bytes C
+[650-930) 280 bytes E
+[930-1000) 70 bytes FREE
+alloc> 
