@@ -1,0 +1,581 @@
+[1] 3268 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3272 echo first
+[4] 3274 echo second
+second
+first
+[2] 3276 echo third
+third
+[2] wait 0.035s turnaround 0.041s
+[3] wait 0.001s turnaround 0.026s
+[4] wait 0.007s turnaround 0.025s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3279 echo one
+[6] 3282 echo two
+one
+two
+[5] wait 0.002s turnaround 0.009s
+[6] wait 0.006s turnaround 0.012s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3292 echo hello
+hello
+PASS run 1
+[1] 3294 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3298 echo first
+[4] 3300 echo second
+first
+second
+[2] 3302 echo third
+third
+[2] wait 0.021s turnaround 0.040s
+[3] wait 0.005s turnaround 0.015s
+[4] wait 0.011s turnaround 0.017s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3306 echo one
+[6] 3308 echo two
+one
+two
+[5] wait 0.002s turnaround 0.020s
+[6] wait 0.008s turnaround 0.022s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3318 echo hello
+hello
+PASS run 2
+[1] 3320 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3324 echo first
+[4] 3326 echo second
+first
+second
+[2] 3328 echo third
+third
+[2] wait 0.013s turnaround 0.019s
+[3] wait 0.001s turnaround 0.009s
+[4] wait 0.003s turnaround 0.011s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3331 echo one
+[6] 3334 echo two
+one
+two
+[5] wait 0.002s turnaround 0.012s
+[6] wait 0.006s turnaround 0.022s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3344 echo hello
+hello
+PASS run 3
+[1] 3346 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3350 echo first
+[4] 3352 echo second
+first
+second
+[2] 3354 echo third
+third
+[2] wait 0.032s turnaround 0.040s
+[3] wait 0.004s turnaround 0.015s
+[4] wait 0.014s turnaround 0.027s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3358 echo one
+[6] 3360 echo two
+one
+two
+[5] wait 0.004s turnaround 0.012s
+[6] wait 0.006s turnaround 0.028s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3370 echo hello
+hello
+PASS run 4
+[1] 3372 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3375 echo first
+[4] 3378 echo second
+first
+second
+[2] 3380 echo third
+third
+[2] wait 0.046s turnaround 0.058s
+[3] wait 0.002s turnaround 0.026s
+[4] wait 0.015s turnaround 0.036s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3384 echo one
+[6] 3386 echo two
+one
+two
+[5] wait 0.001s turnaround 0.009s
+[6] wait 0.005s turnaround 0.011s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3396 echo hello
+hello
+PASS run 5
+[1] 3398 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3401 echo first
+[4] 3404 echo second
+first
+second
+[2] 3406 echo third
+third
+[2] wait 0.027s turnaround 0.056s
+[3] wait 0.001s turnaround 0.014s
+[4] wait 0.005s turnaround 0.019s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3409 echo one
+[6] 3412 echo two
+one
+two
+[5] wait 0.002s turnaround 0.013s
+[6] wait 0.010s turnaround 0.018s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3422 echo hello
+hello
+PASS run 6
+[1] 3424 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3427 echo first
+[4] 3430 echo second
+first
+[2] 3432 echo third
+second
+third
+[2] wait 0.015s turnaround 0.026s
+[3] wait 0.002s turnaround 0.013s
+[4] wait 0.007s turnaround 0.019s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3436 echo one
+[6] 3438 echo two
+two
+one
+[5] wait 0.002s turnaround 0.028s
+[6] wait 0.005s turnaround 0.017s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3448 echo hello
+hello
+PASS run 7
+[1] 3450 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3454 echo first
+[4] 3456 echo second
+first
+second
+[2] 3458 echo third
+third
+[2] wait 0.017s turnaround 0.034s
+[3] wait 0.002s turnaround 0.012s
+[4] wait 0.007s turnaround 0.013s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3461 echo one
+[6] 3464 echo two
+one
+two
+[5] wait 0.003s turnaround 0.017s
+[6] wait 0.009s turnaround 0.027s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3474 echo hello
+hello
+PASS run 8
+[1] 3476 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3480 echo first
+[4] 3482 echo second
+first
+second
+[2] 3484 echo third
+third
+[2] wait 0.044s turnaround 0.055s
+[3] wait 0.008s turnaround 0.031s
+[4] wait 0.028s turnaround 0.036s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3487 echo one
+[6] 3490 echo two
+one
+two
+[5] wait 0.001s turnaround 0.024s
+[6] wait 0.017s turnaround 0.031s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3500 echo hello
+hello
+PASS run 9
+[1] 3502 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3506 echo first
+[4] 3508 echo second
+second
+first
+[2] 3510 echo third
+third
+[2] wait 0.036s turnaround 0.060s
+[3] wait 0.010s turnaround 0.032s
+[4] wait 0.014s turnaround 0.023s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3513 echo one
+[6] 3516 echo two
+one
+two
+[5] wait 0.001s turnaround 0.018s
+[6] wait 0.006s turnaround 0.033s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3526 echo hello
+hello
+PASS run 10
+[1] 3528 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3532 echo first
+[4] 3534 echo second
+first
+second
+[2] 3536 echo third
+third
+[2] wait 0.018s turnaround 0.027s
+[3] wait 0.001s turnaround 0.008s
+[4] wait 0.005s turnaround 0.014s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3539 echo one
+one
+[6] 3542 echo two
+two
+[5] wait 0.001s turnaround 0.014s
+[6] wait 0.018s turnaround 0.028s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3552 echo hello
+hello
+PASS run 11
+[1] 3554 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3558 echo first
+[4] 3560 echo second
+first
+second
+[2] 3562 echo third
+third
+[2] wait 0.021s turnaround 0.036s
+[3] wait 0.003s turnaround 0.011s
+[4] wait 0.006s turnaround 0.017s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3566 echo one
+[6] 3568 echo two
+one
+two
+[5] wait 0.001s turnaround 0.013s
+[6] wait 0.003s turnaround 0.015s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3578 echo hello
+hello
+PASS run 12
+[1] 3580 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3584 echo first
+[4] 3586 echo second
+first
+[2] 3588 echo third
+second
+third
+[2] wait 0.032s turnaround 0.040s
+[3] wait 0.002s turnaround 0.022s
+[4] wait 0.011s turnaround 0.036s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3592 echo one
+[6] 3594 echo two
+one
+two
+[5] wait 0.004s turnaround 0.012s
+[6] wait 0.007s turnaround 0.013s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3604 echo hello
+hello
+PASS run 13
+[1] 3606 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3610 echo first
+[4] 3612 echo second
+first
+[2] 3614 echo third
+second
+third
+[2] wait 0.022s turnaround 0.035s
+[3] wait 0.002s turnaround 0.019s
+[4] wait 0.011s turnaround 0.022s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3617 echo one
+[6] 3620 echo two
+one
+two
+[5] wait 0.004s turnaround 0.011s
+[6] wait 0.006s turnaround 0.016s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3630 echo hello
+hello
+PASS run 14
+[1] 3632 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3636 echo first
+[4] 3638 echo second
+first
+second
+[2] 3640 echo third
+third
+[2] wait 0.032s turnaround 0.045s
+[3] wait 0.002s turnaround 0.023s
+[4] wait 0.021s turnaround 0.027s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3644 echo one
+[6] 3646 echo two
+one
+two
+[5] wait 0.005s turnaround 0.023s
+[6] wait 0.012s turnaround 0.030s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3656 echo hello
+hello
+PASS run 15
+[1] 3658 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3661 echo first
+[4] 3664 echo second
+first
+second
+[2] 3666 echo third
+third
+[2] wait 0.021s turnaround 0.028s
+[3] wait 0.005s turnaround 0.012s
+[4] wait 0.006s turnaround 0.013s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3670 echo one
+[6] 3672 echo two
+one
+two
+[5] wait 0.001s turnaround 0.014s
+[6] wait 0.008s turnaround 0.017s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3682 echo hello
+hello
+PASS run 16
+[1] 3684 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3688 echo first
+[4] 3690 echo second
+first
+second
+[2] 3692 echo third
+third
+[2] wait 0.014s turnaround 0.034s
+[3] wait 0.001s turnaround 0.007s
+[4] wait 0.003s turnaround 0.010s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3696 echo one
+[6] 3698 echo two
+one
+two
+[5] wait 0.001s turnaround 0.019s
+[6] wait 0.007s turnaround 0.023s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3708 echo hello
+hello
+PASS run 17
+[1] 3710 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3713 echo first
+[4] 3716 echo second
+first
+[2] 3718 echo third
+third
+second
+[2] wait 0.017s turnaround 0.023s
+[3] wait 0.003s turnaround 0.013s
+[4] wait 0.005s turnaround 0.028s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3722 echo one
+[6] 3724 echo two
+one
+two
+[5] wait 0.005s turnaround 0.017s
+[6] wait 0.013s turnaround 0.019s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3734 echo hello
+hello
+PASS run 18
+[1] 3736 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3740 echo first
+[4] 3742 echo second
+first
+[2] 3744 echo third
+second
+third
+[2] wait 0.022s turnaround 0.033s
+[3] wait 0.001s turnaround 0.012s
+[4] wait 0.009s turnaround 0.025s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3748 echo one
+[6] 3750 echo two
+one
+two
+[5] wait 0.002s turnaround 0.032s
+[6] wait 0.019s turnaround 0.045s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3760 echo hello
+hello
+PASS run 19
+[1] 3762 sleep 5
+Queued [2] echo third
+Queued [3] echo first
+Queued [4] echo second
+[3] 3766 echo first
+[4] 3768 echo second
+first
+[2] 3770 echo third
+second
+third
+[2] wait 0.017s turnaround 0.036s
+[3] wait 0.001s turnaround 0.007s
+[4] wait 0.003s turnaround 0.018s
+Queued [5] echo one
+Queued [6] echo two
+[5] 3774 echo one
+[6] 3776 echo two
+one
+two
+[5] wait 0.001s turnaround 0.015s
+[6] wait 0.003s turnaround 0.019s
+5
+Pipeline exit codes: 0 0
+y
+y
+Pipeline exit codes: -13 0
+[7] 3786 echo hello
+hello
+PASS run 20
+20/20 runs passed
