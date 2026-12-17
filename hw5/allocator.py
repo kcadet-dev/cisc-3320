@@ -48,6 +48,7 @@ class Allocator:
         else:
             self.free_list[chosen] = (start + size, length - size)
 
+        self.check()
         return start
 
 
@@ -80,3 +81,38 @@ class Allocator:
         if policy not in ("first", "best", "worst"):
             raise ValueError("Policy must be first, best or worst")
         self.policy = policy
+
+
+    def stats(self):
+        used = 0
+        for start, size in self.allocated.values():
+            used += size
+
+        free = 0
+        largest = 0
+        for start, size in self.free_list:
+            free += size
+            if size > largest:
+                largest = size
+
+        fragmentation = 0
+        if free > 0:
+            fragmentation = (1 - largest / free) * 100
+
+        return used, free, largest, len(self.free_list), fragmentation
+
+    def memory_map(self):
+        blocks = []
+        for name, (start, size) in self.allocated.items():
+            blocks.append((start, size, name))
+        for start, size in self.free_list:
+            blocks.append((start, size, "FREE"))
+        blocks.sort()
+        return blocks
+
+    def check(self):
+        end = 0
+        for start, size, name in self.memory_map():
+            assert start == end and size > 0
+            end = start + size
+        assert end == self.size
