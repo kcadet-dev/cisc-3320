@@ -116,3 +116,63 @@ class Allocator:
             assert start == end and size > 0
             end = start + size
         assert end == self.size
+
+
+def main():
+    try:
+        size = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
+        allocator = Allocator(size)
+    except ValueError as error:
+        print("Error:", error)
+        return
+
+    while True:
+        try:
+            command = input("alloc> ").strip()
+        except EOFError:
+            break
+
+        if command == "":
+            continue
+
+        args = command.split()
+
+        try:
+            if args[0] == "exit":
+                break
+
+            elif args[0] == "alloc" and len(args) == 3:
+                size = int(args[2])
+                start = allocator.alloc(args[1], size)
+                print(f"{args[1]}: {size} bytes at [{start}-{start + size})")
+
+            elif args[0] == "free" and len(args) == 2:
+                allocator.free(args[1])
+                print(f"{args[1]} freed")
+
+            elif args[0] == "policy" and len(args) == 2:
+                allocator.set_policy(args[1])
+                print(f"policy: {allocator.policy}-fit")
+
+            elif args[0] == "stats" and len(args) == 1:
+                used, free, largest, holes, fragmentation = allocator.stats()
+                print(f"pool {allocator.size}   used {used}   free {free}   holes {holes}")
+                print(f"largest hole {largest}   fragmentation {fragmentation:.1f}%")
+                print("free list:", end=" ")
+                for start, size in allocator.free_list:
+                    print(f"[{start}-{start + size})", end=" ")
+                print()
+
+            elif args[0] == "map" and len(args) == 1:
+                for start, size, name in allocator.memory_map():
+                    print(f"[{start}-{start + size}) {size} bytes {name}")
+
+            else:
+                print("Commands: alloc <name> <size>, free <name>, policy <first|best|worst>, stats, map, exit")
+
+        except ValueError as error:
+            print("Error:", error)
+
+
+if __name__ == "__main__":
+    main()
