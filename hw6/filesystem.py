@@ -265,3 +265,57 @@ class FileSystem:
         self.set_bit(1, inode, False)
         self.write_inode(inode, 0, 0, [])
         self.disk[start:start + 32] = bytes(32)
+
+    def stat(self, path):
+        inode = self.lookup(path)
+        kind, size, direct, indirect = self.read_inode(inode)
+        return inode, 'file' if kind == 1 else 'directory', size, self.data_blocks(inode), indirect
+
+    def fsstat(self):
+        files = 0
+        dirs = 0
+        for i in range(NUM_INODES):
+            if self.get_bit(1, i):
+                if self.read_inode(i)[0] == 1:
+                    files += 1
+                else:
+                    dirs += 1
+        return files + dirs, NUM_BLOCKS - DATA_START - self.free_count(), files, dirs
+
+    def check(self):
+        seen = set(range(DATA_START))
+        for inode in range(NUM_INODES):
+            if self.get_bit(1, inode):
+                blocks = self.data_blocks(inode)
+                indirect = self.read_inode(inode)[3]
+                if indirect != 0:
+                    blocks.append(indirect)
+                for block in blocks:
+                    if block < DATA_START or block >= NUM_BLOCKS or block in seen:
+                        return False
+                    seen.add(block)
+        marked = set()
+        for block in range(NUM_BLOCKS):
+            if self.get_bit(2, block):
+                marked.add(block)
+        return seen == marked
+
+    def save(self, filename):
+        with open(filename, 'wb') as f:
+            f.write(self.disk)
+
+    def load(self, filename):
+        with open(filename, 'rb') as f:
+            data = f.read()
+        if len(data) != NUM_BLOCKS * BLOCK_SIZE:
+            raise ValueError('invalid disk image size')
+        if struct.unpack_from('<7I', data, 0) != SUPERBLOCK:
+            raise ValueError('invalid disk image layout')
+        old_disk = self.disk
+        self.disk = bytearray(data)
+        try:
+            if not self.check():
+                raise ValueError('inconsistent disk image')
+        except (ValueError, struct.error):
+            self.disk = old_disk
+            raise ValueError('inconsistent disk image')
