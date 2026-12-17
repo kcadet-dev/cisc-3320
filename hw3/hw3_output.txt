@@ -1,0 +1,12 @@
+Algorithm       Avg Waiting    Avg Turnaround   Avg Response
+FCFS            7.50           12.25            7.50
+SJF             4.50           9.25             4.50
+Round Robin     8.50           13.25            5.00
+Priority        9.00           13.75            9.00
+MLFQ            8.50           13.25            5.00
+Algorithm       Avg Waiting    Avg Turnaround   Avg Response
+FCFS            16.00          25.40            16.00
+SJF             15.00          24.40            15.00
+Round Robin     11.00          20.40            4.40
+Priority        16.00          25.40            16.00
+MLFQ            8.80           18.20            0.80

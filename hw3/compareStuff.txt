@@ -1,0 +1,7 @@
+For the sample workload, SJF had the lowest average waiting and turnaround times, but for the custom workload, MLFQ
+performed better. FCFS and SJF both had issues with shorter processes having to wait for longer ones to finish.
+Round Robin helped with this by using a quantum of 4, while priority scheduling uses aging every 5 time units to reduce starvation.
+For MLFQ, I used three queues with quantums of 4, 8 and 16, with a priority boost every 50 time units.
+So basically, which algorithm is better really depends on the workload of whatever you're running and what you want out of it.
+Some may have better better response times, while others will have less waiting time overall. 
+Like if you don't know the arrival times you should probably use MLFQ but if all the tasks come at the same time then SJFlikely pulls ahead.
